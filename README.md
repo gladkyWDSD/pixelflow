@@ -2,15 +2,28 @@
 
 PixelFlow is a free, beginner-friendly photo and video editor that runs in the browser. It is designed for curious students and first-time editors: the main tools are visible, the wording is simple, and the project stays on the user's device.
 
-## Run locally
+## Run locally on Omarchy
 
-Open `index.html` directly, or serve the folder with any static file server:
+PixelFlow includes a tiny dependency-free Rust server. It starts quickly and serves the app at `http://localhost:8931`.
 
 ```sh
-python3 -m http.server 8931
+cargo run --release
 ```
 
-Then visit <http://127.0.0.1:8931>.
+Then visit <http://localhost:8931>. Press `Ctrl+C` in the terminal to stop it.
+
+Or use the shortcut:
+
+```sh
+./start.sh
+```
+
+For the fastest repeat launches, build it once:
+
+```sh
+cargo build --release
+./target/release/pixelflow
+```
 
 ## What works
 

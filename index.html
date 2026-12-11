@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181a2b">
+  <meta name="description" content="PixelFlow is a free, beginner-friendly photo and video editor for the browser.">
+  <title>PixelFlow — Make something cool</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="PixelFlow tools">
+      <a class="brand" href="./" aria-label="PixelFlow home">
+        <span class="brand-mark">✦</span>
+        <span>Pixel<span>Flow</span></span>
+      </a>
+      <p class="brand-note">creative tools for curious people</p>
+
+      <button class="new-project" id="newProject" type="button"><span>＋</span> New project</button>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <p class="side-label">WORKSPACE</p>
+        <button class="side-link active" type="button" data-tab="photo"><span class="side-icon">▧</span> Photo editor <kbd>1</kbd></button>
+        <button class="side-link" type="button" data-tab="video"><span class="side-icon">▶</span> Video maker <kbd>2</kbd></button>
+      </nav>
+
+      <div class="side-divider"></div>
+      <nav class="side-nav" aria-label="Project tools">
+        <p class="side-label">PROJECT</p>
+        <button class="side-link" id="openButton" type="button"><span class="side-icon">↥</span> Open file</button>
+        <button class="side-link" id="saveProject" type="button"><span class="side-icon">⌄</span> Save project</button>
+        <button class="side-link" id="helpButton" type="button"><span class="side-icon">?</span> How it works</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="free-card"><span class="free-spark">✦</span><strong>Free forever</strong><small>No account. No ads. Your files stay on your device.</small></div>
+        <button class="profile-button" type="button" id="themeButton"><span class="avatar">☼</span><span><strong>Sunny mode</strong><small>Switch colors</small></span><span class="more">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumbs"><span>My studio</span><b>/</b><strong id="projectName">Untitled project</strong><button class="rename" id="renameProject" type="button" aria-label="Rename project">✎</button></div>
+        <div class="top-actions"><span class="save-status" id="saveStatus"><i></i> Saved locally</span><button class="icon-button" id="undoButton" type="button" title="Undo">↶</button><button class="icon-button" id="redoButton" type="button" title="Redo">↷</button><button class="export-button" id="exportButton" type="button"><span>↓</span> Export <b>⌄</b></button><div class="help-dot">?</div></div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-line">
+          <div><p class="eyebrow">MAKE SOMETHING COOL</p><h1 id="workspaceTitle">Photo editor <span>✦</span></h1><p class="subcopy" id="workspaceDescription">Fix, draw on, and style a picture in a few clicks.</p></div>
+          <div class="quick-tip"><span class="tip-icon">☼</span><span><strong id="tipTitle">Start here</strong><small id="tipText">Open a picture or try the sample canvas.</small></span></div>
+        </div>
+
+        <div class="workspace photo-workspace" id="photoWorkspace">
+          <div class="tool-rail">
+            <button class="tool-button active" type="button" data-tool="select" title="Select"><span>⌁</span><small>Select</small></button>
+            <button class="tool-button" type="button" data-tool="crop" title="Crop"><span>⌗</span><small>Crop</small></button>
+            <button class="tool-button" type="button" data-tool="brush" title="Brush"><span>✎</span><small>Brush</small></button>
+            <button class="tool-button" type="button" data-tool="text" title="Text"><span>T</span><small>Text</small></button>
+            <button class="tool-button" type="button" data-tool="erase" title="Eraser"><span>⌫</span><small>Erase</small></button>
+            <div class="rail-spacer"></div>
+            <button class="tool-button" id="fitButton" type="button" title="Fit canvas"><span>⛶</span><small>Fit</small></button>
+          </div>
+
+          <div class="canvas-column">
+            <div class="canvas-toolbar"><div class="canvas-breadcrumb"><span class="dot purple"></span><strong id="canvasFileName">sample-sunrise.png</strong><span class="tag">PNG</span></div><div class="canvas-actions"><button id="beforeAfter" type="button">Before / after</button><span class="toolbar-divider"></span><button class="round-button" id="zoomOut" type="button">−</button><span id="zoomLabel">100%</span><button class="round-button" id="zoomIn" type="button">＋</button></div></div>
+            <div class="canvas-stage" id="canvasStage"><div class="checkerboard"></div><div class="canvas-paper" id="canvasPaper"><canvas id="photoCanvas" width="900" height="600" aria-label="Your photo canvas"></canvas><div class="crop-box" id="cropBox" hidden><span class="crop-handle tl"></span><span class="crop-handle tr"></span><span class="crop-handle bl"></span><span class="crop-handle br"></span><span>Drag corners to crop</span></div></div><div class="stage-hint" id="stageHint">Tip: your changes are saved in this browser ✦</div></div>
+            <div class="canvas-footer"><span id="canvasSize">900 × 600 px</span><span>PNG • <span id="layerCount">1</span> layer</span><span class="footer-spacer"></span><button id="toggleTimeline" type="button">⌄ Hide timeline</button></div>
+          </div>
+
+          <aside class="inspector" aria-label="Photo settings">
+            <div class="inspector-tabs"><button class="inspector-tab active" type="button" data-panel="adjust">Adjust</button><button class="inspector-tab" type="button" data-panel="layers">Layers <span>1</span></button></div>
+            <div class="inspector-content" id="adjustPanel">
+              <div class="panel-heading"><div><strong>Quick adjustments</strong><small>Make your picture pop</small></div><button class="reset-link" id="resetAdjustments" type="button">Reset</button></div>
+              <label class="range-row"><span>☼ <b>Brightness</b><output id="brightnessValue">100</output></span><input id="brightness" type="range" min="50" max="150" value="100"></label>
+              <label class="range-row"><span>◐ <b>Contrast</b><output id="contrastValue">100</output></span><input id="contrast" type="range" min="50" max="150" value="100"></label>
+              <label class="range-row"><span>◒ <b>Color</b><output id="saturationValue">100</output></span><input id="saturation" type="range" min="0" max="180" value="100"></label>
+              <div class="setting-divider"></div>
+              <div class="panel-heading compact"><div><strong>Filters</strong><small>One-click vibes</small></div></div>
+              <div class="filter-grid"><button class="filter-chip active" type="button" data-filter="none"><span class="filter-preview original"></span>Original</button><button class="filter-chip" type="button" data-filter="warm"><span class="filter-preview warm"></span>Sunny</button><button class="filter-chip" type="button" data-filter="cool"><span class="filter-preview cool"></span>Cool</button><button class="filter-chip" type="button" data-filter="mono"><span class="filter-preview mono"></span>B&W</button></div>
+              <div class="setting-divider"></div>
+              <div class="text-tool-panel" id="textToolPanel"><div class="panel-heading compact"><div><strong>Add words</strong><small>Say what you mean</small></div></div><div class="text-input-row"><input id="textInput" type="text" value="Hello, world!" aria-label="Text to add"><button id="addText" type="button">Add</button></div><div class="swatches"><button class="swatch active" style="--swatch:#fff" type="button" data-color="#ffffff"></button><button class="swatch" style="--swatch:#ffd35c" type="button" data-color="#ffd35c"></button><button class="swatch" style="--swatch:#ff8f83" type="button" data-color="#ff8f83"></button><button class="swatch" style="--swatch:#25263a" type="button" data-color="#25263a"></button></div></div>
+            </div>
+            <div class="inspector-content" id="layersPanel" hidden><div class="panel-heading"><div><strong>Your layers</strong><small>Think of these like clear sheets</small></div><button class="reset-link" id="clearText" type="button">Clear words</button></div><div class="layer-item selected"><span class="layer-thumb photo-thumb"></span><span><strong>Background photo</strong><small>Locked • JPG / PNG</small></span><span class="layer-eye">◉</span></div><div class="layer-item" id="textLayerItem" hidden><span class="layer-thumb text-thumb">T</span><span><strong>Words</strong><small>Editable text</small></span><span class="layer-eye">◉</span></div><div class="layer-empty" id="layerEmpty">Add text or draw to see more layers here.</div></div>
+          </aside>
+        </div>
+
+        <div class="workspace video-workspace" id="videoWorkspace" hidden>
+          <div class="video-main"><div class="video-toolbar"><div class="canvas-breadcrumb"><span class="dot coral"></span><strong>my-first-video</strong><span class="tag">MP4</span></div><div class="canvas-actions"><span class="video-duration" id="videoDuration">00:00 / 00:12</span><button id="videoFullscreen" class="round-button" type="button">⛶</button></div></div><div class="video-stage" id="videoStage"><div class="video-sky"></div><div class="video-sample-card"><span class="play-badge">▶</span><span class="video-title-card">A tiny story<br><em>starts here.</em></span></div><div class="video-watermark">PIXELFLOW</div></div><div class="video-controls"><button id="videoPlay" class="play-button" type="button">▶</button><span id="videoTime">00:00</span><div class="video-progress"><div id="videoProgressBar"></div></div><span>00:12</span><button id="videoVolume" type="button">⌕</button></div></div>
+          <aside class="inspector video-inspector"><div class="inspector-tabs"><button class="inspector-tab active" type="button">Clip settings</button></div><div class="inspector-content"><div class="panel-heading"><div><strong>Build your story</strong><small>Drag clips to put them in order</small></div></div><div class="video-upload-box"><span>↥</span><strong>Add a video or photo</strong><small>MP4, MOV, JPG, or PNG</small><button id="videoUploadButton" type="button">Choose file</button></div><div class="setting-divider"></div><div class="panel-heading compact"><div><strong>Selected clip</strong><small>Clip 01 • 00:12</small></div></div><label class="range-row"><span>◒ <b>Volume</b><output>80</output></span><input type="range" min="0" max="100" value="80"></label><label class="range-row"><span>☼ <b>Fade in</b><output>0.0s</output></span><input type="range" min="0" max="3" value="0" step=".1"></label></div></aside>
+          <div class="timeline"><div class="timeline-head"><div><strong>Timeline</strong><span>Keep it short and sweet</span></div><button id="addClip" type="button">＋ Add clip</button></div><div class="timeline-ruler"><span>00:00</span><span>00:03</span><span>00:06</span><span>00:09</span><span>00:12</span></div><div class="track"><span class="track-label">VIDEO</span><div class="clip clip-one"><b>my-first-video.mp4</b><small>12 seconds</small></div><div class="playhead" id="playhead"></div></div><div class="track audio-track"><span class="track-label">AUDIO</span><div class="audio-clip"><b>✦ cheerful beat</b></div></div></div>
+        </div>
+
+        <section class="learn-strip"><span class="learn-icon">✦</span><div><strong id="learnTitle">New to editing?</strong><p id="learnCopy">No worries. Choose a tool on the left, then click your picture. You can always undo!</p></div><button id="learnButton" type="button">Show me around <span>→</span></button></section>
+      </section>
+    </main>
+  </div>
+
+  <input id="fileInput" type="file" accept="image/*,video/*" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="help-dialog" id="helpDialog"><button class="dialog-close" id="closeHelp" type="button">×</button><div class="dialog-spark">✦</div><p class="eyebrow">WELCOME TO PIXELFLOW</p><h2>Make something cool in 3 steps.</h2><ol><li><b>Open a picture</b><span>Use the Open file button, or start with the colorful sample.</span></li><li><b>Pick a tool</b><span>Try a filter, brush, or add some words. Nothing is permanent.</span></li><li><b>Export your creation</b><span>Click Export when you love it. Your PNG downloads right away.</span></li></ol><button class="dialog-button" id="closeHelpButton" type="button">Let’s make it ✦</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

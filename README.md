@@ -28,6 +28,8 @@ cargo build --release
 ## What works
 
 - Open a local image and edit it with brightness, contrast, saturation, filters, text, and a simple brush.
+- Work with layers: add images, select and move layers, change opacity, duplicate, copy, paste, delete, flip, rotate, and hide them.
+- Use familiar shortcuts: `Ctrl/Cmd + Z` undo, `Ctrl/Cmd + Shift + Z` redo, `Ctrl/Cmd + C/V` copy and paste, `Ctrl/Cmd + J` duplicate, arrow keys to nudge, and `Delete` to remove a layer.
 - Export an edited photo as a PNG.
 - Switch to a separate video-maker workspace with a playhead, timeline, audio track, and clip upload flow.
 - Save project preferences locally in the browser with no account or paid service.
